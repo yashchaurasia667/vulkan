@@ -16,7 +16,7 @@
       fmt::print("Detected Vulkan Error: {}", string_VkResult(err));           \
       abort();                                                                 \
     }                                                                          \
-  } while(0);
+  } while (0);
 
 struct AllocatedImage {
   VkImage image;
@@ -49,4 +49,16 @@ struct GPUMeshBuffers {
 struct GPUDrawPushConstants {
   glm::mat4 worldMatrix;
   VkDeviceAddress vertexBuffer;
+};
+
+enum class MaterialPass : uint8_t { MainColor, Transparent, Other };
+struct MaterialPipeline {
+  VkPipeline pipeline;
+  VkPipelineLayout layout;
+};
+
+struct MaterialInstance {
+  MaterialPipeline *pipeline;
+  VkDescriptorSet materialSet;
+  MaterialPass passType;
 };
